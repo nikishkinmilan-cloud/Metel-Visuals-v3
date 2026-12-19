@@ -1,0 +1,71 @@
+{
+  "name": "metel-launcher",
+  "productName": "Metel Launcher",
+  "version": "1.1.0",
+  "description": "Metel Visuals launcher: builds, mods, resource packs, skins",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:linux": "electron-builder --linux deb AppImage"
+  },
+  "dependencies": {
+    "minecraft-launcher-core": "^3.18.2"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "dev.metel.launcher",
+    "productName": "Metel Launcher",
+    "win": {
+      "target": "nsis"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "client",
+        "to": "client"
+      }
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "category": "Game",
+      "maintainer": "Metel <metel@example.com>",
+      "icon": "build/icon.png",
+      "synopsis": "Metel Visuals launcher",
+      "executableName": "metel-launcher"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ]
+    }
+  },
+  "author": {
+    "name": "Metel",
+    "email": "metel@example.com"
+  },
+  "homepage": "https://example.com/metel",
+  "license": "UNLICENSED"
+}
