@@ -60,12 +60,17 @@
         "libuuid1",
         "libsecret-1-0"
       ]
-    }
+    },
+    "publish": null
   },
   "author": {
     "name": "Metel",
     "email": "metel@example.com"
   },
   "homepage": "https://example.com/metel",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nikishkinmilan-cloud/Metel-Visuals-v3.git"
+  }
 }
