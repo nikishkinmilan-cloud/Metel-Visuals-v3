@@ -105,33 +105,12 @@
   }
 
   /* ============================================================ skin rendering */
-  let defaultSkin = null;
-  function getDefaultSkin() {
-    if (defaultSkin) return defaultSkin;
-    const c = document.createElement('canvas'); c.width = c.height = 64;
-    const x = c.getContext('2d');
-    const R = (col, a, b, w, hh) => { x.fillStyle = col; x.fillRect(a, b, w, hh); };
-    R('#e6b48e', 0, 0, 32, 16);               // head skin
-    R('#2b2f4a', 8, 0, 8, 8);                 // hair top
-    R('#2b2f4a', 0, 8, 32, 2);                // hair rim
-    R('#2b2f4a', 24, 8, 8, 8);                // hair back
-    R('#fff', 9, 12, 2, 1); R('#fff', 13, 12, 2, 1); R('#2f7bff', 10, 12, 1, 1); R('#2f7bff', 14, 12, 1, 1);
-    R('#b5705a', 11, 14, 2, 1);
-    R('#4aa8ff', 16, 16, 24, 16);             // body
-    R('#2a3b6b', 0, 16, 16, 16); R('#2a3b6b', 16, 48, 16, 16);  // legs
-    R('#141b33', 0, 29, 16, 3); R('#141b33', 16, 61, 16, 3);    // shoes
-    R('#4aa8ff', 40, 16, 16, 16); R('#4aa8ff', 32, 48, 16, 16); // arms
-    R('#e6b48e', 40, 29, 16, 3); R('#e6b48e', 32, 61, 16, 3);   // hands
-    R('#eaf6ff', 23, 23, 2, 1); R('#eaf6ff', 22, 25, 4, 2); R('#eaf6ff', 23, 27, 2, 1); // snowflake
-    return (defaultSkin = c);
-  }
-
   const imgCache = new Map();
   function loadImg(src) {
     if (!imgCache.has(src)) imgCache.set(src, new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }));
     return imgCache.get(src);
   }
-  const skinSource = async (sk) => (sk && sk.data ? loadImg(sk.data).catch(() => getDefaultSkin()) : getDefaultSkin());
+  const skinSource = async (sk) => loadImg(sk && sk.data ? sk.data : 'steve.png');
 
   function drawSkin(canvas, src, { slim = false, back = false, scale = 6 } = {}) {
     const sc = scale, ctx = canvas.getContext('2d');
@@ -477,7 +456,7 @@
       const sk = S.skins.find((s) => s.id === sel) || null;
       const src = await skinSource(sk);
       drawSkin(cv, src, { slim: !!(sk && sk.slim), back, scale: 9 });
-      nameEl.textContent = sk ? sk.name : 'Стандартный';
+      nameEl.textContent = sk ? sk.name : 'Steve';
       [...segView.children].forEach((b, i) => b.classList.toggle('on', (i === 1) === back));
       [...segModel.children].forEach((b, i) => b.classList.toggle('on', (i === 1) === !!(sk && sk.slim)));
       segModel.style.opacity = sk ? 1 : .4; segModel.style.pointerEvents = sk ? '' : 'none';
@@ -486,7 +465,7 @@
       applyBtn.disabled = isActive; applyBtn.lastChild.textContent = isActive ? 'Используется' : 'Использовать';
     }
     async function renderGrid() {
-      const cards = [{ id: null, name: 'Стандартный', slim: false, data: null }, ...S.skins];
+      const cards = [{ id: null, name: 'Steve', slim: false, data: null }, ...S.skins];
       const els = await Promise.all(cards.map(async (sk) => {
         const cvs = h('canvas', { style: { width: '48px', height: '96px' } });
         drawSkin(cvs, await skinSource(sk), { slim: sk.slim, scale: 3 });
